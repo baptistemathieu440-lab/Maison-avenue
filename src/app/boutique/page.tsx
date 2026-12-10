@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
-import { products } from "@/content/products";
+import { categoryLabels, products } from "@/content/products";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { CatalogFilter, type CatalogItem } from "@/components/shop/CatalogFilter";
@@ -11,7 +11,7 @@ import { legal } from "@/content/legal";
 export const metadata: Metadata = pageMetadata({
   title: "Boutique : prestations et produits numériques",
   description:
-    "Toutes les offres du studio : identité professionnelle, visuels pour réseaux sociaux, menus, CV, Career Bundle, planners et templates. Prix affichés.",
+    "Toutes les offres du studio : identité professionnelle, visuels pour réseaux sociaux, menus, CV, Pack Carrière, agendas et modèles. Prix affichés.",
   path: "/boutique",
 });
 
@@ -21,6 +21,7 @@ export default function BoutiquePage() {
     categories: p.categories,
     kind: p.kind,
     price: p.price,
+    searchText: [p.name, p.tagline, p.description, ...p.includes, ...p.idealFor, ...p.categories.map((c) => categoryLabels[c])].join(" "),
     node: <ProductCard product={p} headingLevel="h2" />,
   }));
 

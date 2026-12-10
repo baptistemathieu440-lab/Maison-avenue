@@ -33,8 +33,8 @@ export default function LicencesPage() {
           e-mail, en rendez-vous ou dans son établissement ;
         </li>
         <li>
-          <strong>Destination</strong> : la communication de l&apos;activité du Client (prestations Business) ou son
-          usage personnel et ses candidatures (prestations Personal) ;
+          <strong>Destination</strong> : la communication de l&apos;activité du Client (prestations Professionnels) ou son
+          usage personnel et ses candidatures (prestations Particuliers) ;
         </li>
         <li>
           <strong>Territoire et durée</strong> : monde entier, pour la durée légale de protection des droits
@@ -59,10 +59,10 @@ export default function LicencesPage() {
       </p>
       <ul>
         <li>
-          <strong>Planners et budget</strong> (Budget Planner, Personal Planner) : usage personnel uniquement ;
+          <strong>Agendas et budget</strong> (Planificateur de budget, Agenda personnel) : usage personnel uniquement ;
         </li>
         <li>
-          <strong>Templates professionnels</strong> (Business Plan Template, Sales Tracker, Business Starter Bundle) :
+          <strong>Modèles professionnels</strong> (Modèle de business plan, Tableau de suivi des ventes, Pack Lancement d&apos;activité) :
           usage dans le cadre de la propre activité de l&apos;acheteur, y compris pour présenter son business plan à un
           partenaire ou une banque.
         </li>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Clock, FileText, RefreshCw, Minus } from "lucide-react";
+import { Check, Clock, FileText, RefreshCw, Minus, Users } from "lucide-react";
 import {
   bundleSeparatePrice,
   categoryLabels,
@@ -22,6 +22,8 @@ import { Badge, DemoBadge } from "@/components/ui/Badge";
 import { PurchaseActions } from "@/components/shop/PurchaseActions";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqList } from "@/components/sections/FaqList";
+import { FavoriteButton } from "@/components/selection/FavoriteButton";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -171,6 +173,23 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
               <h1 className="mt-4 text-5xl leading-[1.04] md:text-6xl">{product.name}</h1>
               <p className="mt-4 text-lg leading-relaxed text-taupe-deep">{product.tagline}</p>
 
+              {product.idealFor.length > 0 && (
+                <div className="mt-6 bg-white p-5">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-night">
+                    <Users size={16} aria-hidden="true" className="text-slate" />
+                    Idéal pour
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm text-taupe-deep">
+                    {product.idealFor.map((i) => (
+                      <li key={i} className="flex gap-2">
+                        <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-slate" />
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="mt-8 flex items-baseline gap-3">
                 <p className="font-serif text-5xl text-night">
                   <span className="sr-only">Prix : </span>
@@ -217,6 +236,7 @@ Modèle standard
 
               <div className="mt-8">
                 <PurchaseActions slug={product.slug} name={product.name} state={state} />
+                <FavoriteButton slug={product.slug} name={product.name} variant="full" className="mt-3 w-full" />
               </div>
 
               {isService && (
@@ -239,6 +259,29 @@ Modèle standard
             <Block title="Contenu inclus">
               <List items={product.includes} />
             </Block>
+            {isService && product.steps.length > 0 && (
+              <Block title="Comment ça se déroule">
+                <ol className="space-y-5">
+                  {product.steps.map((step, i) => (
+                    <li key={step.title} className="flex gap-4">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-night font-serif text-lg text-ivory"
+                      >
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-sans text-base font-semibold">
+                          <span className="sr-only">Étape {i + 1} : </span>
+                          {step.title}
+                        </h3>
+                        <p className="mt-1 text-taupe-deep">{step.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </Block>
+            )}
             <Block title="Format de livraison">
               <List items={product.formats} />
               {!isService && <p className="mt-4 text-sm text-taupe-deep">Compatibilité : {product.compatibility}</p>}
@@ -307,6 +350,18 @@ Modèle standard
                 </>
               )}
             </Block>
+            {product.faq.length > 0 && (
+              <Block title="Questions sur cette offre">
+                <FaqList items={product.faq} />
+                <p className="mt-4 text-sm text-taupe-deep">
+                  Une autre question ?{" "}
+                  <Link href={`/contact?type=question&produit=${product.slug}`} className="underline underline-offset-4">
+                    Posez-la au studio
+                  </Link>
+                  .
+                </p>
+              </Block>
+            )}
           </div>
         </div>
       </article>

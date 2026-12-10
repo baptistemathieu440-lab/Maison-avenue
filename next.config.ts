@@ -50,6 +50,23 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /** Anciennes adresses (version anglaise) redirigées vers les nouvelles. */
+  async redirects() {
+    const moved: [string, string][] = [
+      ["/business", "/professionnels"],
+      ["/personal", "/particuliers"],
+      ["/boutique/business-identity-pack", "/boutique/pack-identite-pro"],
+      ["/boutique/social-media-pack", "/boutique/pack-reseaux-sociaux"],
+      ["/boutique/restaurant-menu-pack", "/boutique/pack-menu-restaurant"],
+      ["/boutique/career-bundle", "/boutique/pack-carriere"],
+      ["/boutique/budget-planner", "/boutique/planificateur-budget"],
+      ["/boutique/business-plan-template", "/boutique/modele-business-plan"],
+      ["/boutique/sales-tracker", "/boutique/suivi-des-ventes"],
+      ["/boutique/personal-planner", "/boutique/agenda-personnel"],
+      ["/boutique/business-starter-bundle", "/boutique/pack-lancement-activite"],
+    ];
+    return moved.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

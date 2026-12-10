@@ -11,9 +11,9 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Produits numériques : planners et templates professionnels",
+  title: "Produits numériques : agendas, budget et modèles professionnels",
   description:
-    "Budget Planner, Personal Planner, Business Plan Template, Sales Tracker et Business Starter Bundle : des modèles numériques à télécharger, formats PDF et tableur.",
+    "Planificateur de budget, Agenda personnel, Modèle de business plan, Tableau de suivi des ventes et Pack Lancement d'activité : des modèles numériques à télécharger, formats PDF et tableur.",
   path: "/produits-numeriques",
 });
 
@@ -25,16 +25,16 @@ const buySteps = [
 ];
 
 export default function DigitalProductsPage() {
-  const items = productsIn("digital") as DigitalProduct[];
+  const items = productsIn("numeriques") as DigitalProduct[];
   const anyAvailable = items.some((p) => purchaseState(p).type === "buy");
 
   return (
     <>
       <PageHero
         crumbs={[{ label: "Produits numériques", href: "/produits-numeriques" }]}
-        eyebrow="Digital Products"
+        eyebrow="Produits numériques"
         title="Des modèles numériques, prêts à servir."
-        intro="Planners, outils de budget et templates professionnels : le même souci du détail que nos prestations sur mesure, dans des fichiers que vous utilisez à votre rythme."
+        intro="Agendas, outils de budget et modèles professionnels : le même souci du détail que nos prestations sur mesure, dans des fichiers que vous utilisez à votre rythme."
       >
         {!anyAvailable && (
           <p className="mt-8 max-w-2xl border-l-2 border-slate bg-white px-5 py-4 text-sm leading-relaxed text-night">
@@ -135,7 +135,7 @@ export default function DigitalProductsPage() {
 
       <CtaBand
         title="Besoin d'une version sur mesure ?"
-        text="Un planner à vos couleurs, un tableau adapté à votre activité : le studio peut le créer pour vous."
+        text="Un agenda à vos couleurs, un tableau adapté à votre activité : le studio peut le créer pour vous."
         primary={{ label: "Demander un devis", href: "/contact?type=devis&sujet=produit-sur-mesure" }}
         secondary={{ label: "Voir les prestations", href: "/boutique?type=service" }}
       />

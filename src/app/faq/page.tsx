@@ -4,7 +4,7 @@ import Link from "next/link";
 import { faq } from "@/content/faq";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
-import { FaqList } from "@/components/sections/FaqList";
+import { FaqSearch } from "@/components/sections/FaqSearch";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -34,7 +34,7 @@ export default function FaqPage() {
       />
       <Section tone="white" className="!pt-10">
         <div className="max-w-4xl">
-          <FaqList items={faq} />
+          <FaqSearch items={faq} />
         </div>
       </Section>
       <CtaBand />

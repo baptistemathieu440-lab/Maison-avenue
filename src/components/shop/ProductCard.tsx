@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { categoryLabels, formatPrice, purchaseState, type Product } from "@/content/products";
 import { Visual } from "@/components/ui/Visual";
 import { Badge, DemoBadge } from "@/components/ui/Badge";
+import { FavoriteButton } from "@/components/selection/FavoriteButton";
 
 export function ProductCard({ product, headingLevel = "h3" }: { product: Product; headingLevel?: "h2" | "h3" }) {
   const state = purchaseState(product);
@@ -21,6 +22,7 @@ export function ProductCard({ product, headingLevel = "h3" }: { product: Product
           {!product.visual.image && <DemoBadge />}
           {state.type === "coming-soon" && <Badge tone="dark">En préparation</Badge>}
         </div>
+        <FavoriteButton slug={product.slug} name={product.name} className="!absolute right-3 top-3" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow mb-2">{categoryLabels[primaryCategory]}</p>
@@ -29,12 +31,21 @@ export function ProductCard({ product, headingLevel = "h3" }: { product: Product
             {product.name}
           </Link>
         </Heading>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-taupe-deep">{product.tagline}</p>
+        <p className="mt-2 text-sm leading-relaxed text-taupe-deep">{product.tagline}</p>
+        {product.idealFor.length > 0 && (
+          <p className="mt-3 flex-1 text-xs leading-relaxed text-slate">
+            <span className="font-semibold">Idéal pour :</span> {product.idealFor[0]}
+          </p>
+        )}
+        {product.idealFor.length === 0 && <span className="flex-1" />}
         <div className="mt-6 flex items-end justify-between border-t border-line pt-4">
           <p className="text-night">
             <span className="sr-only">Prix : </span>
             <span className="font-serif text-2xl">{formatPrice(product.price)}</span>
             {product.kind === "service" && <span className="ml-2 text-xs text-taupe-deep">prix de lancement</span>}
+            {product.kind === "service" && (
+              <span className="block text-xs text-taupe-deep">Délai indicatif : {product.leadTime}</span>
+            )}
           </p>
           <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-night">
             {state.type === "order" ? "Découvrir" : state.type === "buy" ? "Voir le produit" : "En savoir plus"}

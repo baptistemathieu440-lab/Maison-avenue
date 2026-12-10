@@ -17,7 +17,7 @@ import {
 import { buttonClasses } from "@/components/ui/Button";
 import { track } from "@/lib/analytics";
 
-export type ContactDefaults = { requestType?: string; product?: string; subject?: string };
+export type ContactDefaults = { requestType?: string; product?: string; subject?: string; message?: string };
 export type ProductOption = { slug: string; name: string; group: string };
 
 type Status =
@@ -298,6 +298,7 @@ export function ContactForm({ defaults, products }: { defaults: ContactDefaults;
               rows={7}
               minLength={20}
               maxLength={5000}
+              defaultValue={defaults.message}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={describedBy("message", true)}
               className={`${inputBase} resize-y ${errors.message ? "border-error" : "border-line"}`}

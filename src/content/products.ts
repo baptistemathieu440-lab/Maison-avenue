@@ -16,14 +16,14 @@
 
 import type { MockupKind } from "@/components/mockups/types";
 
-export type Category = "business" | "personal" | "digital" | "bundles";
+export type Category = "pro" | "particuliers" | "numeriques" | "packs";
 export type Platform = "etsy" | "payhip" | "gumroad";
 
 export const categoryLabels: Record<Category, string> = {
-  business: "Business",
-  personal: "Personal",
-  digital: "Digital Products",
-  bundles: "Bundles",
+  pro: "Professionnels",
+  particuliers: "Particuliers",
+  numeriques: "Produits numériques",
+  packs: "Packs",
 };
 
 export const platformLabels: Record<Platform, string> = {
@@ -62,6 +62,10 @@ type BaseProduct = {
     alt: string;
   };
   seo: { title: string; description: string };
+  /** À qui s'adresse l'offre (affiché « Idéal pour »). */
+  idealFor: string[];
+  /** Questions fréquentes propres à l'offre. */
+  faq: { question: string; answer: string }[];
 };
 
 export type ServiceProduct = BaseProduct & {
@@ -76,6 +80,8 @@ export type ServiceProduct = BaseProduct & {
   notIncluded: string[];
   /** Suppléments possibles (sur devis tant qu'aucun tarif n'est fixé). */
   extras: string[];
+  /** Déroulé de la prestation, étape par étape. */
+  steps: { title: string; text: string }[];
 };
 
 export type DigitalProduct = BaseProduct & {
@@ -105,16 +111,16 @@ export type Product = ServiceProduct | DigitalProduct;
 const DEFAULT_REVISIONS = 1;
 
 export const products: Product[] = [
-  // ───────────────────────── MAISON AVENUE BUSINESS ─────────────────────────
+  // ───────────────────────── MAISON AVENUE PRO ─────────────────────────
   {
     kind: "service",
-    slug: "business-identity-pack",
-    name: "Business Identity Pack",
+    slug: "pack-identite-pro",
+    name: "Pack Identité Pro",
     price: 119,
-    categories: ["business"],
+    categories: ["pro"],
     tagline: "Une image professionnelle cohérente, sur tous vos supports essentiels.",
     description:
-      "Le Business Identity Pack réunit les documents dont une jeune entreprise ou un indépendant a besoin pour se présenter avec assurance : une présentation, une plaquette, une grille tarifaire et une signature e-mail, tous dessinés dans le même langage graphique.",
+      "Le Pack Identité Pro réunit les documents dont une jeune entreprise ou un indépendant a besoin pour se présenter avec assurance : une présentation, une plaquette, une grille tarifaire et une signature e-mail, tous dessinés dans le même langage graphique.",
     purpose:
       "Donner à votre activité une présence soignée et homogène, pour rassurer vos prospects dès le premier contact et présenter vos offres sans improviser.",
     includes: [
@@ -151,22 +157,25 @@ export const products: Product[] = [
       "Fichiers sources modifiables",
       "Livraison express",
     ],
+    idealFor: ["Indépendants et freelances qui lancent leur activité", "Petites entreprises dont les documents manquent d'unité", "Commerçants qui veulent présenter leurs tarifs clairement"],
+    steps: [{"title": "Votre demande", "text": "Vous choisissez la prestation et décrivez votre besoin via le formulaire. Réponse sous 2 jours ouvrés."}, {"title": "Confirmation et paiement", "text": "Le studio vous confirme le contenu, le prix et le délai. La création démarre après votre accord et le paiement."}, {"title": "Première version", "text": "Vous recevez une première version environ 6 jours ouvrés après le démarrage."}, {"title": "Vos retours", "text": "Vous regroupez vos demandes de modification en un seul retour (une série de corrections incluse)."}, {"title": "Livraison", "text": "Les fichiers finaux vous sont envoyés 2 à 3 jours ouvrés après vos retours, aux formats annoncés. Délai total indicatif : 10 jours ouvrés."}],
+    faq: [{"question": "Je n'ai pas de logo, est-ce un problème ?", "answer": "Non. La création de logo n'est pas incluse, mais les documents peuvent être construits autour d'une mise en forme typographique de votre nom. Une création de logo peut être proposée sur devis."}, {"question": "Puis-je modifier les documents moi-même ensuite ?", "answer": "Les fichiers livrés sont des PDF et PNG prêts à l'emploi. Les fichiers sources modifiables sont disponibles en supplément si vous souhaitez les faire évoluer vous-même."}, {"question": "Pouvez-vous rédiger mes textes ?", "answer": "Le pack comprend la mise en forme et une relecture de vos textes. Une rédaction complète peut être proposée sur devis."}],
     visual: {
       mockup: "identity",
       alt: "Aperçu d'une identité professionnelle : plaquette, grille tarifaire et carte, sur fond beige",
     },
     seo: {
-      title: "Business Identity Pack : supports professionnels cohérents",
+      title: "Pack Identité Pro : supports professionnels cohérents",
       description:
         "Présentation, plaquette, grille tarifaire et signature e-mail harmonisées pour indépendants et petites entreprises. Prix de lancement 119 €.",
     },
   },
   {
     kind: "service",
-    slug: "social-media-pack",
-    name: "Social Media Pack",
+    slug: "pack-reseaux-sociaux",
+    name: "Pack Réseaux sociaux",
     price: 89,
-    categories: ["business"],
+    categories: ["pro"],
     tagline: "Dix visuels prêts à publier, avec leurs légendes.",
     description:
       "Une série de dix publications conçues comme un ensemble : même grille, mêmes couleurs, même ton. Chaque visuel est livré avec une proposition de légende pour vous faire gagner du temps.",
@@ -199,22 +208,25 @@ export const products: Product[] = [
       "Visuels supplémentaires",
       "Série de corrections supplémentaire",
     ],
+    idealFor: ["Commerces et indépendants présents sur Instagram, Facebook ou LinkedIn", "Personnes qui manquent de temps pour créer leurs visuels", "Lancement d'une offre ou d'une nouvelle saison"],
+    steps: [{"title": "Votre demande", "text": "Vous choisissez la prestation et décrivez votre besoin via le formulaire. Réponse sous 2 jours ouvrés."}, {"title": "Confirmation et paiement", "text": "Le studio vous confirme le contenu, le prix et le délai. La création démarre après votre accord et le paiement."}, {"title": "Première version", "text": "Vous recevez une première version environ 4 jours ouvrés après le démarrage."}, {"title": "Vos retours", "text": "Vous regroupez vos demandes de modification en un seul retour (une série de corrections incluse)."}, {"title": "Livraison", "text": "Les fichiers finaux vous sont envoyés 1 à 2 jours ouvrés après vos retours, aux formats annoncés. Délai total indicatif : 7 jours ouvrés."}],
+    faq: [{"question": "Publiez-vous les visuels pour moi ?", "answer": "Non. Vous recevez les visuels et les légendes, prêts à publier. La publication et la gestion du compte restent de votre côté."}, {"question": "Puis-je avoir un même visuel en carré et en story ?", "answer": "Chaque visuel est livré dans un format. Une déclinaison dans un autre format est possible en supplément."}, {"question": "Puis-je réutiliser la grille plus tard ?", "answer": "Oui, la ligne graphique est pensée pour être reconnaissable. Une nouvelle série peut être commandée en gardant le même style."}],
     visual: {
       mockup: "social",
       alt: "Aperçu d'une grille de neuf publications aux tons ivoire et bleu nuit",
     },
     seo: {
-      title: "Social Media Pack : 10 visuels et légendes pour vos réseaux",
+      title: "Pack Réseaux sociaux : 10 visuels et légendes pour vos réseaux",
       description:
         "Dix publications cohérentes, au format de votre plateforme, avec leurs légendes. Prix de lancement 89 €.",
     },
   },
   {
     kind: "service",
-    slug: "restaurant-menu-pack",
-    name: "Restaurant & Menu Pack",
+    slug: "pack-menu-restaurant",
+    name: "Pack Menu Restaurant",
     price: 79,
-    categories: ["business"],
+    categories: ["pro"],
     tagline: "Un menu clair, élégant et facile à lire.",
     description:
       "Création ou refonte de votre carte : hiérarchie des plats, prix lisibles, mise en page soignée. Vous recevez une version pour l'impression et une version numérique optimisée pour le téléphone.",
@@ -243,24 +255,27 @@ export const products: Product[] = [
       "Mise à jour ultérieure des prix",
       "Série de corrections supplémentaire",
     ],
+    idealFor: ["Restaurants, cafés, bars et traiteurs", "Établissements qui changent de carte", "Carte papier difficile à lire ou à mettre à jour"],
+    steps: [{"title": "Votre demande", "text": "Vous choisissez la prestation et décrivez votre besoin via le formulaire. Réponse sous 2 jours ouvrés."}, {"title": "Confirmation et paiement", "text": "Le studio vous confirme le contenu, le prix et le délai. La création démarre après votre accord et le paiement."}, {"title": "Première version", "text": "Vous recevez une première version environ 3 jours ouvrés après le démarrage."}, {"title": "Vos retours", "text": "Vous regroupez vos demandes de modification en un seul retour (une série de corrections incluse)."}, {"title": "Livraison", "text": "Les fichiers finaux vous sont envoyés 1 à 2 jours ouvrés après vos retours, aux formats annoncés. Délai total indicatif : 5 jours ouvrés."}],
+    faq: [{"question": "L'impression est-elle comprise ?", "answer": "Non. Vous recevez un PDF prêt pour l'impression, à transmettre à l'imprimeur de votre choix."}, {"question": "Et si mes prix changent ?", "answer": "Une mise à jour ultérieure des prix peut être réalisée sur devis, sans refaire toute la mise en page."}, {"question": "Comment mes clients consultent-ils la version numérique ?", "answer": "Vous recevez un PDF léger, optimisé pour le téléphone, à mettre en ligne sur votre site, vos réseaux ou derrière un QR code."}],
     visual: {
       mockup: "menu",
       alt: "Aperçu d'un menu de restaurant en deux colonnes sur papier ivoire",
     },
     seo: {
-      title: "Restaurant & Menu Pack : création de menu de restaurant",
+      title: "Pack Menu Restaurant : création de menu de restaurant",
       description:
         "Création ou refonte de menu, versions impression et smartphone. Pour restaurants, cafés et traiteurs. Prix de lancement 79 €.",
     },
   },
 
-  // ───────────────────────── MAISON AVENUE PERSONAL ─────────────────────────
+  // ───────────────────────── MAISON AVENUE PARTICULIERS ─────────────────────────
   {
     kind: "service",
     slug: "cv-signature",
     name: "CV Signature",
     price: 39,
-    categories: ["personal"],
+    categories: ["particuliers"],
     tagline: "Un CV moderne qui met votre parcours en valeur.",
     description:
       "Nous reprenons votre CV actuel pour le restructurer et le mettre en page : informations hiérarchisées, compétences mises en avant, lecture rapide pour un recruteur.",
@@ -285,10 +300,13 @@ export const products: Product[] = [
     notIncluded: [
       "Rédaction du contenu à partir de zéro",
       "Traduction",
-      "Lettre de motivation (voir Career Bundle)",
+      "Lettre de motivation (voir Pack Carrière)",
       "Fichier modifiable",
     ],
     extras: ["Version dans une autre langue (à partir de votre traduction)", "Série de corrections supplémentaire"],
+    idealFor: ["Étudiants et jeunes diplômés", "Personnes en recherche d'emploi ou en reconversion", "CV existant trop chargé ou peu lisible"],
+    steps: [{"title": "Votre demande", "text": "Vous choisissez la prestation et décrivez votre besoin via le formulaire. Réponse sous 2 jours ouvrés."}, {"title": "Confirmation et paiement", "text": "Le studio vous confirme le contenu, le prix et le délai. La création démarre après votre accord et le paiement."}, {"title": "Première version", "text": "Vous recevez une première version environ 2 jours ouvrés après le démarrage."}, {"title": "Vos retours", "text": "Vous regroupez vos demandes de modification en un seul retour (une série de corrections incluse)."}, {"title": "Livraison", "text": "Les fichiers finaux vous sont envoyés 1 jour ouvré après vos retours, aux formats annoncés. Délai total indicatif : 3 jours ouvrés."}],
+    faq: [{"question": "Dois-je fournir un CV déjà rédigé ?", "answer": "Oui, ou au minimum la liste de vos expériences, formations et compétences. Le studio restructure et reformule la forme, mais ne rédige pas votre parcours à partir de zéro."}, {"question": "Le CV passera-t-il les logiciels de recrutement ?", "answer": "La mise en page reste sobre et lisible, avec un vrai texte sélectionnable dans le PDF, ce qui facilite sa lecture par ces logiciels."}, {"question": "Puis-je le modifier moi-même plus tard ?", "answer": "Le CV est livré en PDF. Si vous souhaitez un fichier modifiable, le Pack Carrière inclut une lettre au format modifiable ; pour le CV, précisez-le dans votre demande."}],
     visual: {
       mockup: "cv",
       alt: "Aperçu d'un CV mis en page en deux colonnes sur fond neutre",
@@ -301,10 +319,10 @@ export const products: Product[] = [
   },
   {
     kind: "service",
-    slug: "career-bundle",
-    name: "Career Bundle",
+    slug: "pack-carriere",
+    name: "Pack Carrière",
     price: 69,
-    categories: ["personal", "bundles"],
+    categories: ["particuliers", "packs"],
     tagline: "CV, lettre et suivi de candidatures, dans un ensemble cohérent.",
     description:
       "Tout le nécessaire pour une recherche d'emploi organisée : un CV mis en page, une lettre de motivation assortie que vous pourrez adapter à chaque offre, et un tableau pour suivre vos candidatures.",
@@ -332,12 +350,15 @@ export const products: Product[] = [
     ],
     notIncluded: ["Rédaction des lettres pour chaque offre", "Traduction", "Coaching ou accompagnement à l'entretien"],
     extras: ["Lettre supplémentaire mise en page", "Série de corrections supplémentaire"],
+    idealFor: ["Recherche d'emploi active avec plusieurs candidatures", "Stage, alternance ou premier emploi", "Reconversion professionnelle"],
+    steps: [{"title": "Votre demande", "text": "Vous choisissez la prestation et décrivez votre besoin via le formulaire. Réponse sous 2 jours ouvrés."}, {"title": "Confirmation et paiement", "text": "Le studio vous confirme le contenu, le prix et le délai. La création démarre après votre accord et le paiement."}, {"title": "Première version", "text": "Vous recevez une première version environ 3 jours ouvrés après le démarrage."}, {"title": "Vos retours", "text": "Vous regroupez vos demandes de modification en un seul retour (une série de corrections incluse)."}, {"title": "Livraison", "text": "Les fichiers finaux vous sont envoyés 1 à 2 jours ouvrés après vos retours, aux formats annoncés. Délai total indicatif : 5 jours ouvrés."}],
+    faq: [{"question": "Rédigez-vous une lettre pour chaque offre ?", "answer": "Non. Vous recevez une lettre mise en page et structurée, au format modifiable, que vous adaptez vous-même à chaque offre."}, {"question": "Comment fonctionne le suivi des candidatures ?", "answer": "C'est un tableur simple (Google Sheets ou Excel) : entreprise, poste, date d'envoi, relance, réponse. Vous voyez où en est chaque candidature."}, {"question": "Quelle différence avec le CV Signature ?", "answer": "Le CV est le même. Le Pack Carrière ajoute la lettre assortie et le tableau de suivi, pour 30 € de plus."}],
     visual: {
       mockup: "career",
       alt: "Aperçu d'un CV, d'une lettre assortie et d'un tableau de suivi",
     },
     seo: {
-      title: "Career Bundle : CV, lettre de motivation et suivi de candidatures",
+      title: "Pack Carrière : CV, lettre de motivation et suivi de candidatures",
       description:
         "CV professionnel, lettre de motivation assortie et modèle de suivi des candidatures. Prix de lancement 69 €.",
     },
@@ -346,13 +367,13 @@ export const products: Product[] = [
   // ───────────────────────── DIGITAL PRODUCTS ─────────────────────────
   {
     kind: "digital",
-    slug: "budget-planner",
-    name: "Budget Planner",
+    slug: "planificateur-budget",
+    name: "Planificateur de budget",
     price: 12,
-    categories: ["digital", "personal"],
+    categories: ["numeriques", "particuliers"],
     tagline: "Suivre ses dépenses et son épargne, mois après mois.",
     description:
-      "Un planner budgétaire pensé pour être utilisé vraiment : budget mensuel, suivi des dépenses par catégorie, objectifs d'épargne et bilan de fin de mois.",
+      "Un planificateur budgétaire pensé pour être utilisé vraiment : budget mensuel, suivi des dépenses par catégorie, objectifs d'épargne et bilan de fin de mois.",
     purpose: "Visualiser où va votre argent et avancer sereinement vers vos objectifs.",
     includes: [
       "Budget mensuel prévisionnel",
@@ -366,18 +387,20 @@ export const products: Product[] = [
     license: "Usage personnel. Revente et redistribution interdites.",
     ready: false,
     purchase: null,
+    idealFor: ["Particuliers qui veulent reprendre la main sur leurs dépenses", "Étudiants et premiers budgets", "Projets d'épargne (voyage, achat, imprévus)"],
+    faq: [{"question": "Faut-il savoir utiliser un tableur ?", "answer": "Non. Les calculs sont automatiques : vous saisissez vos montants, les totaux et graphiques se mettent à jour."}, {"question": "Puis-je l'imprimer ?", "answer": "Oui, une version PDF imprimable au format A4 est incluse en plus de la version tableur."}],
     visual: { mockup: "budget", alt: "Aperçu d'un tableau de budget mensuel avec graphiques sobres" },
     seo: {
-      title: "Budget Planner : modèle de suivi de budget",
-      description: "Planner budgétaire imprimable et tableur : dépenses, épargne, objectifs. 12 €.",
+      title: "Planificateur de budget : modèle de suivi de budget",
+      description: "Planificateur budgétaire imprimable et tableur : dépenses, épargne, objectifs. 12 €.",
     },
   },
   {
     kind: "digital",
-    slug: "business-plan-template",
-    name: "Business Plan Template",
+    slug: "modele-business-plan",
+    name: "Modèle de business plan",
     price: 19,
-    categories: ["digital", "business"],
+    categories: ["numeriques", "pro"],
     tagline: "La structure d'un business plan clair, prête à compléter.",
     description:
       "Un modèle guidé qui vous accompagne section par section : présentation du projet, marché, offre, stratégie commerciale et prévisionnel financier.",
@@ -394,18 +417,20 @@ export const products: Product[] = [
       "Usage dans le cadre de votre propre activité. Revente et redistribution du modèle interdites. Ce modèle ne constitue pas un conseil financier ou juridique.",
     ready: false,
     purchase: null,
+    idealFor: ["Porteurs de projet et créateurs d'entreprise", "Demande de prêt ou de financement", "Indépendants qui veulent structurer leur activité"],
+    faq: [{"question": "Le modèle remplace-t-il un expert-comptable ?", "answer": "Non. C'est un outil pour structurer et présenter votre projet. Pour les chiffres et le statut juridique, faites-vous accompagner par un professionnel."}, {"question": "Est-il adapté à mon secteur ?", "answer": "La structure est générale et convient à la plupart des activités. Chaque section comporte des consignes pour l'adapter à votre cas."}],
     visual: { mockup: "business-plan", alt: "Aperçu d'un modèle de business plan avec sommaire et tableau" },
     seo: {
-      title: "Business Plan Template : modèle de business plan",
+      title: "Modèle de business plan : modèle de business plan",
       description: "Modèle de business plan guidé et tableur prévisionnel, modifiables. 19 €.",
     },
   },
   {
     kind: "digital",
-    slug: "sales-tracker",
-    name: "Sales Tracker",
+    slug: "suivi-des-ventes",
+    name: "Tableau de suivi des ventes",
     price: 15,
-    categories: ["digital", "business"],
+    categories: ["numeriques", "pro"],
     tagline: "Vos ventes, votre chiffre d'affaires et vos clients en un coup d'œil.",
     description:
       "Un tableur de suivi commercial avec saisie simple des ventes et tableau de bord automatique : chiffre d'affaires mensuel, produits les plus vendus, suivi des clients.",
@@ -422,21 +447,23 @@ export const products: Product[] = [
     license: "Usage dans le cadre de votre propre activité. Revente et redistribution interdites.",
     ready: false,
     purchase: null,
-    visual: { mockup: "sales-tracker", alt: "Aperçu d'un tableau de bord des ventes avec histogramme" },
+    idealFor: ["Indépendants et petites boutiques", "Vendeurs en ligne (Etsy, Vinted Pro, site e-commerce)", "Prestataires qui facturent à la mission"],
+    faq: [{"question": "Remplace-t-il un logiciel de comptabilité ?", "answer": "Non. Il sert à suivre et visualiser vos ventes. Il ne produit ni factures ni déclarations."}, {"question": "Combien de ventes puis-je saisir ?", "answer": "Le tableur n'a pas de limite pratique pour une petite activité : une ligne par vente, sur toute l'année."}],
+    visual: { mockup: "suivi-des-ventes", alt: "Aperçu d'un tableau de bord des ventes avec histogramme" },
     seo: {
-      title: "Sales Tracker : tableau de suivi des ventes",
+      title: "Tableau de suivi des ventes : tableau de suivi des ventes",
       description: "Tableur de suivi des ventes avec tableau de bord automatique. 15 €.",
     },
   },
   {
     kind: "digital",
-    slug: "personal-planner",
-    name: "Personal Planner",
+    slug: "agenda-personnel",
+    name: "Agenda personnel",
     price: 9,
-    categories: ["digital", "personal"],
+    categories: ["numeriques", "particuliers"],
     tagline: "Organiser ses semaines avec calme et clarté.",
     description:
-      "Un planner épuré pour planifier vos semaines et vos mois, suivre vos habitudes et garder vos objectifs en vue.",
+      "Un agenda épuré pour planifier vos semaines et vos mois, suivre vos habitudes et garder vos objectifs en vue.",
     purpose: "Prendre l'habitude de planifier, sans surcharge visuelle.",
     includes: ["Pages hebdomadaires et mensuelles", "Suivi des habitudes", "Pages objectifs et notes"],
     formats: ["PDF imprimable A4", "PDF annotable sur tablette"],
@@ -445,34 +472,38 @@ export const products: Product[] = [
     license: "Usage personnel. Revente et redistribution interdites.",
     ready: false,
     purchase: null,
-    visual: { mockup: "planner", alt: "Aperçu d'un planner hebdomadaire épuré" },
+    idealFor: ["Étudiants", "Personnes qui aiment planifier sur papier ou sur tablette", "Suivi d'habitudes et d'objectifs"],
+    faq: [{"question": "Est-il daté ?", "answer": "Non, il est non daté : vous pouvez le commencer à n'importe quel moment de l'année."}, {"question": "Fonctionne-t-il sur iPad ?", "answer": "Oui, la version PDF annotable s'utilise avec des applications comme GoodNotes ou Notability."}],
+    visual: { mockup: "planner", alt: "Aperçu d'un agenda hebdomadaire épuré" },
     seo: {
-      title: "Personal Planner : planner hebdomadaire et mensuel",
-      description: "Planner imprimable et annotable : semaines, mois, habitudes, objectifs. 9 €.",
+      title: "Agenda personnel : agenda hebdomadaire et mensuel",
+      description: "Agenda imprimable et annotable : semaines, mois, habitudes, objectifs. 9 €.",
     },
   },
   {
     kind: "digital",
-    slug: "business-starter-bundle",
-    name: "Business Starter Bundle",
+    slug: "pack-lancement-activite",
+    name: "Pack Lancement d'activité",
     price: 29,
-    categories: ["digital", "business", "bundles"],
-    tagline: "Business Plan Template et Sales Tracker réunis.",
+    categories: ["numeriques", "pro", "packs"],
+    tagline: "Modèle de business plan et Tableau de suivi des ventes réunis.",
     description:
-      "Les deux outils pour démarrer une activité sur de bonnes bases : structurer votre projet avec le Business Plan Template, puis suivre vos ventes avec le Sales Tracker.",
+      "Les deux outils pour démarrer une activité sur de bonnes bases : structurer votre projet avec le Modèle de business plan, puis suivre vos ventes avec le Tableau de suivi des ventes.",
     purpose: "Passer du projet au pilotage avec deux outils cohérents.",
-    includes: ["Business Plan Template (document et tableur prévisionnel)", "Sales Tracker (tableur)"],
+    includes: ["Modèle de business plan (document et tableur prévisionnel)", "Tableau de suivi des ventes (tableur)"],
     formats: ["Document modifiable (Word / Google Docs)", "Tableurs (Google Sheets / Excel)"],
     compatibility: "Microsoft Word, Google Docs, Google Sheets ou Microsoft Excel.",
     customization: "Modèles standards entièrement modifiables.",
     license: "Usage dans le cadre de votre propre activité. Revente et redistribution interdites.",
     ready: false,
     purchase: null,
-    bundleOf: ["business-plan-template", "sales-tracker"],
+    bundleOf: ["modele-business-plan", "suivi-des-ventes"],
+    idealFor: ["Création ou reprise d'entreprise", "Indépendants qui démarrent", "Personnes qui veulent passer du projet au suivi de leurs ventes"],
+    faq: [{"question": "Quelle économie par rapport à l'achat séparé ?", "answer": "Le pack coûte 29 € au lieu de 34 € si les deux modèles sont achetés séparément."}],
     visual: { mockup: "starter-bundle", alt: "Aperçu de deux documents professionnels superposés" },
     seo: {
-      title: "Business Starter Bundle : business plan et suivi des ventes",
-      description: "Business Plan Template et Sales Tracker réunis. 29 €.",
+      title: "Pack Lancement d'activité : business plan et suivi des ventes",
+      description: "Modèle de business plan et Tableau de suivi des ventes réunis. 29 €.",
     },
   },
 ];

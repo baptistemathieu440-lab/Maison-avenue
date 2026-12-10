@@ -12,9 +12,9 @@ export const site = {
   /** Nom écrit en casse normale, utilisé dans les phrases. */
   displayName: "Maison Avenue",
   tagline: "Make every detail matter.",
-  positioning: "Design · Documents · Digital Products",
+  positioning: "Design · Documents · Produits numériques",
   description:
-    "Studio créatif : documents professionnels, supports de communication et produits numériques. CV, identités visuelles, menus, publications et templates, pensés avec soin.",
+    "Studio créatif : documents professionnels, supports de communication et produits numériques. CV, identités visuelles, menus, publications et modèles, pensés avec soin.",
   locale: "fr_FR",
   language: "fr",
 

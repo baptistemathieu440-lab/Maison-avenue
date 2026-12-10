@@ -44,7 +44,7 @@ test("les liens d'achat sont validés par plateforme", () => {
 });
 
 test("un produit numérique n'est achetable que s'il est prêt ET a un lien valide", () => {
-  const base = getProduct("budget-planner") as DigitalProduct;
+  const base = getProduct("planificateur-budget") as DigitalProduct;
   const link = { platform: "payhip" as const, url: "https://payhip.com/b/AbCd" };
   assert.equal(purchaseState({ ...base, ready: false, purchase: null }).type, "coming-soon");
   assert.equal(purchaseState({ ...base, ready: false, purchase: link }).type, "coming-soon");
@@ -62,5 +62,13 @@ test("les bundles référencent des produits existants", () => {
       const sum = bundleSeparatePrice(p);
       assert.ok(sum !== null, `${p.slug} : produits inclus introuvables`);
     }
+  }
+});
+
+test("chaque offre précise à qui elle s'adresse, et chaque prestation son déroulé", () => {
+  for (const p of products) {
+    assert.ok(p.idealFor.length > 0, `${p.slug} : « Idéal pour » vide`);
+    for (const f of p.faq) assert.ok(f.question && f.answer, `${p.slug} : question de FAQ incomplète`);
+    if (p.kind === "service") assert.ok(p.steps.length >= 3, `${p.slug} : déroulé incomplet`);
   }
 });

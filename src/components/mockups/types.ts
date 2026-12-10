@@ -6,7 +6,7 @@ export type MockupKind =
   | "career"
   | "budget"
   | "business-plan"
-  | "sales-tracker"
+  | "suivi-des-ventes"
   | "planner"
   | "starter-bundle"
   | "brochure"

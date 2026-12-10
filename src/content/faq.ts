@@ -57,6 +57,11 @@ export const faq: FaqItem[] = [
       "Elles dépendent du type d'achat et sont détaillées dans les conditions générales de vente, notamment pour le droit de rétractation. Pour les prestations sur mesure, le travail déjà réalisé peut rester dû si vous avez demandé un démarrage avant la fin du délai de rétractation. Pour les produits numériques, le droit de rétractation peut ne plus s'appliquer après le téléchargement, si vous y avez expressément consenti au moment de l'achat.",
   },
   {
+    question: "Je ne sais pas quelle offre choisir. Que faire ?",
+    answer:
+      "Utilisez le guide « Trouver mon offre » : trois questions suffisent pour vous orienter vers l'offre la plus adaptée. Vous pouvez aussi mettre plusieurs offres de côté avec le cœur (« Ma sélection ») et demander un devis pour l'ensemble en une seule fois.",
+  },
+  {
     question: "Comment contacter le studio ?",
     answer: `Par le formulaire de la page Contact, en choisissant le type de demande qui correspond. Le studio s'efforce de répondre sous ${site.responseTimeBusinessDays} jours ouvrés.`,
   },

@@ -52,7 +52,7 @@ export const portfolio: PortfolioItem[] = [
     category: "Identités",
     summary:
       "Identité d'un atelier de céramique imaginaire : palette minérale, typographie fine, plaquette et grille tarifaire assorties.",
-    relatedProduct: "business-identity-pack",
+    relatedProduct: "pack-identite-pro",
     demo: true,
     mockup: "identity",
     alt: "Concept d'identité visuelle pour un atelier de céramique fictif",
@@ -63,7 +63,7 @@ export const portfolio: PortfolioItem[] = [
     category: "Menus",
     summary:
       "Carte d'un bistrot méditerranéen fictif : deux colonnes, prix alignés, allergènes discrets et version smartphone.",
-    relatedProduct: "restaurant-menu-pack",
+    relatedProduct: "pack-menu-restaurant",
     demo: true,
     mockup: "menu",
     alt: "Concept de menu pour un bistrot fictif",
@@ -85,7 +85,7 @@ export const portfolio: PortfolioItem[] = [
     category: "Réseaux sociaux",
     summary:
       "Série de publications pour un studio de pilates imaginaire : conseils, planning et annonces dans une même grille.",
-    relatedProduct: "social-media-pack",
+    relatedProduct: "pack-reseaux-sociaux",
     demo: true,
     mockup: "social",
     alt: "Concept de grille Instagram pour un studio de pilates fictif",
@@ -96,7 +96,7 @@ export const portfolio: PortfolioItem[] = [
     category: "Plaquettes",
     summary:
       "Plaquette commerciale recto-verso pour un cabinet de conseil fictif : offre, méthode et contact sur deux pages.",
-    relatedProduct: "business-identity-pack",
+    relatedProduct: "pack-identite-pro",
     demo: true,
     mockup: "brochure",
     alt: "Concept de plaquette commerciale pour un cabinet fictif",
@@ -107,7 +107,7 @@ export const portfolio: PortfolioItem[] = [
     category: "Présentations",
     summary:
       "Présentation 16:9 pour le lancement d'une offre imaginaire : sommaire, chiffres clés et calendrier.",
-    relatedProduct: "business-identity-pack",
+    relatedProduct: "pack-identite-pro",
     demo: true,
     mockup: "presentation",
     alt: "Concept de présentation professionnelle au format 16:9",

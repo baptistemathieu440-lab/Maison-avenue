@@ -309,7 +309,7 @@ function CvSheet({ x, y, rotate = 0 }: { x: number; y: number; rotate?: number }
         Claire Vasseur
       </T>
       <T x={134} y={84} size={8} color={C.slate} spacing={2} weight={600}>
-        CHEFFE DE PROJET DIGITAL
+        CHEFFE DE PROJET NUMÉRIQUE
       </T>
       <line x1={134} x2={316} y1={100} y2={100} stroke={C.line} />
       <T x={134} y={126} size={7} color={C.taupe} spacing={2} weight={600}>
@@ -396,7 +396,7 @@ function Budget() {
       <rect width="800" height="600" fill={C.beigeSoft} />
       <Sheet x={80} y={70} w={640} h={460}>
         <T x={40} y={56} size={9} color={C.taupe} spacing={3} weight={600}>
-          BUDGET PLANNER
+          BUDGET MENSUEL
         </T>
         <T x={40} y={96} size={34} serif>
           Mois de mars
@@ -490,7 +490,7 @@ function SalesTracker() {
       <Sheet x={70} y={70} w={660} h={460}>
         <rect width="660" height="56" fill={C.night} />
         <T x={30} y={35} size={10} color={C.ivory} spacing={3} weight={600}>
-          SALES TRACKER
+          SUIVI DES VENTES
         </T>
         <T x={630} y={35} size={10} color={C.beige} anchor="end">
           Tableau de bord annuel
@@ -548,7 +548,7 @@ function Planner() {
           Ma semaine
         </T>
         <T x={584} y={62} size={9} color={C.taupe} anchor="end" spacing={2} weight={600}>
-          PERSONAL PLANNER
+          AGENDA PERSONNEL
         </T>
         <line x1={36} x2={584} y1={82} y2={82} stroke={C.line} />
         {days.map((d, i) => {
@@ -596,7 +596,7 @@ function StarterBundle() {
       <rect width="800" height="600" fill={C.beigeSoft} />
       <Sheet x={120} y={80} w={280} h={396} rotate={-5} fill={C.night}>
         <T x={28} y={56} size={9} color={C.beige} spacing={3} weight={600}>
-          BUSINESS STARTER
+          LANCEMENT D&apos;ACTIVITÉ
         </T>
         <T x={28} y={290} size={38} serif color={C.ivory}>
           Business
@@ -608,7 +608,7 @@ function StarterBundle() {
       <Sheet x={330} y={150} w={380} h={300} rotate={3}>
         <rect width="380" height="40" fill={C.beige} />
         <T x={20} y={25} size={9} color={C.night} spacing={3} weight={600}>
-          SALES TRACKER
+          SUIVI DES VENTES
         </T>
         {[48, 62, 56, 74, 80, 92, 86].map((m, i) => (
           <rect key={i} x={28 + i * 30} y={220 - m * 1.4} width={18} height={m * 1.4} fill={C.slate} opacity={i === 5 ? 1 : 0.4} />
@@ -718,7 +718,7 @@ const scenes: Record<MockupKind, () => ReactNode> = {
   career: Career,
   budget: Budget,
   "business-plan": BusinessPlan,
-  "sales-tracker": SalesTracker,
+  "suivi-des-ventes": SalesTracker,
   planner: Planner,
   "starter-bundle": StarterBundle,
   brochure: Brochure,
@@ -730,8 +730,7 @@ export function Mockup({ kind, alt, className }: { kind: MockupKind; alt: string
   return (
     <svg
       viewBox="0 0 800 600"
-      role="img"
-      aria-label={alt}
+      {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
       className={className}
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"

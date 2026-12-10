@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 22, letterSpacing: 8, color: "#675D51" }}>
-          DESIGN · DOCUMENTS · DIGITAL PRODUCTS
+          DESIGN · DOCUMENTS · PRODUITS NUMÉRIQUES
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, letterSpacing: 14 }}>MAISON AVENUE</div>

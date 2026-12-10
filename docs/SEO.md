@@ -7,13 +7,13 @@ Une page = une intention de recherche. Les expressions visées correspondent à 
 | Intention / expressions | Page cible |
 |---|---|
 | studio créatif, création de documents professionnels, design de supports commerciaux | `/` (accueil) |
-| supports de communication pour entreprises, plaquette commerciale, présentation professionnelle | `/business`, `/boutique/business-identity-pack` |
-| visuels réseaux sociaux, pack publications Instagram | `/boutique/social-media-pack` |
-| création de menu de restaurant, design de carte | `/boutique/restaurant-menu-pack` |
-| création de CV, CV professionnel, refaire son CV | `/personal`, `/boutique/cv-signature` |
-| CV et lettre de motivation, suivi de candidatures | `/boutique/career-bundle` |
+| supports de communication pour entreprises, plaquette commerciale, présentation professionnelle | `/professionnels`, `/boutique/pack-identite-pro` |
+| visuels réseaux sociaux, pack publications Instagram | `/boutique/pack-reseaux-sociaux` |
+| création de menu de restaurant, design de carte | `/boutique/pack-menu-restaurant` |
+| création de CV, CV professionnel, refaire son CV | `/particuliers`, `/boutique/cv-signature` |
+| CV et lettre de motivation, suivi de candidatures | `/boutique/pack-carriere` |
 | templates professionnels, modèle de business plan, tableau de suivi des ventes | `/produits-numeriques`, fiches correspondantes |
-| planners numériques, budget planner, planner imprimable | `/produits-numeriques`, `/boutique/budget-planner`, `/boutique/personal-planner` |
+| planners numériques, budget planner, planner imprimable | `/produits-numeriques`, `/boutique/planificateur-budget`, `/boutique/agenda-personnel` |
 | questions avant achat (délais, formats, remboursement) | `/faq` |
 
 ## Mis en place

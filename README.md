@@ -1,6 +1,6 @@
 # MAISON AVENUE
 
-*Make every detail matter.* · Design · Documents · Digital Products
+*Make every detail matter.* · Design · Documents · Produits numériques
 
 Site du studio créatif MAISON AVENUE : présentation des univers Business et Personal, boutique (prestations sur mesure et produits numériques), portfolio, FAQ, formulaire de contact fonctionnel et pages légales préparées.
 
@@ -135,7 +135,7 @@ Fonctionnement :
 - le message de succès, avec un numéro de référence, ne s'affiche **que si Resend a accepté l'e-mail**. En cas d'échec ou si le service n'est pas configuré, un message d'erreur explicite s'affiche.
 
 Liens de préremplissage utilisables partout (réseaux sociaux, e-mails…) :
-`/contact?type=commande&produit=cv-signature`, `/contact?type=devis`, `/contact?type=information&produit=budget-planner`.
+`/contact?type=commande&produit=cv-signature`, `/contact?type=devis`, `/contact?type=information&produit=planificateur-budget`.
 
 **Anti-spam renforcé (si besoin)** : en cas de spam persistant, ajouter Cloudflare Turnstile (gratuit) ou un rate limit partagé (Upstash Redis). Ce n'est pas installé par défaut pour ne pas ajouter de dépendance inutile.
 

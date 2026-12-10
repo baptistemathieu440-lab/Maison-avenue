@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 const options: ProductOption[] = products.map((p) => ({
   slug: p.slug,
   name: p.name,
-  group: p.kind === "service" ? `Prestations ${categoryLabels[p.categories[0]]}` : "Produits numériques",
+  group: p.kind === "service" ? `Prestations pour les ${categoryLabels[p.categories[0]].toLowerCase()}` : "Produits numériques",
 }));
 
 const steps = [

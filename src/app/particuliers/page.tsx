@@ -12,10 +12,10 @@ import { DemoBadge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Personal : création de CV, lettres et planners",
+  title: "Particuliers : création de CV, lettres et agendas",
   description:
-    "Création de CV professionnel, Career Bundle avec lettre de motivation et suivi de candidatures, planners et outils de budget pour les particuliers et étudiants.",
-  path: "/personal",
+    "Création de CV professionnel, Pack Carrière avec lettre de motivation et suivi de candidatures, agendas et outils de budget pour les particuliers et étudiants.",
+  path: "/particuliers",
 });
 
 const profiles = [
@@ -29,7 +29,7 @@ const profiles = [
   },
   {
     title: "Vous voulez vous organiser",
-    text: "Des planners et des outils de budget simples, pensés pour durer.",
+    text: "Des agendas et des outils de budget simples, pensés pour durer.",
   },
 ];
 
@@ -52,21 +52,21 @@ const personalDocs = [
   },
   {
     title: "Organisation sur mesure",
-    text: "Un planner ou un tableau adapté à votre rythme, à vos études ou à un projet précis.",
+    text: "Un agenda ou un tableau adapté à votre rythme, à vos études ou à un projet précis.",
   },
 ];
 
 export default function PersonalPage() {
   const cv = getProduct("cv-signature") as ServiceProduct;
-  const bundle = getProduct("career-bundle") as ServiceProduct;
-  const tools = productsIn("digital").filter((p) => p.categories.includes("personal"));
+  const bundle = getProduct("pack-carriere") as ServiceProduct;
+  const tools = productsIn("numeriques").filter((p) => p.categories.includes("particuliers"));
 
   return (
     <>
       <PageHero
         tone="beige"
-        crumbs={[{ label: "Personal", href: "/personal" }]}
-        eyebrow="Maison Avenue Personal"
+        crumbs={[{ label: "Particuliers", href: "/particuliers" }]}
+        eyebrow="Maison Avenue Particuliers"
         title={
           <>
             Des documents qui vous <em className="italic text-slate">ressemblent</em>.
@@ -100,7 +100,7 @@ export default function PersonalPage() {
         <SectionHeader
           id="carriere-title"
           eyebrow="Carrière"
-          title="CV Signature ou Career Bundle ?"
+          title="CV Signature ou Pack Carrière ?"
           intro="Deux formules, un même soin. Choisissez selon l'étape de votre recherche."
         />
         <div className="grid gap-10 lg:grid-cols-12">
@@ -113,7 +113,7 @@ export default function PersonalPage() {
           <div className="min-w-0 lg:col-span-7">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[30rem] border-collapse text-left">
-                <caption className="sr-only">Comparaison entre CV Signature et Career Bundle</caption>
+                <caption className="sr-only">Comparaison entre CV Signature et Pack Carrière</caption>
                 <thead>
                   <tr className="border-b border-night/80">
                     <th scope="col" className="py-4 pr-4 text-sm font-semibold text-taupe-deep">
@@ -181,7 +181,7 @@ export default function PersonalPage() {
           id="organisation-title"
           eyebrow="Organisation & budget"
           title="Des outils simples pour le quotidien."
-          intro="Planners et budget planner à télécharger : épurés, pratiques, faits pour être utilisés."
+          intro="Agenda et planificateur de budget à télécharger : épurés, pratiques, faits pour être utilisés."
         />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((p) => (

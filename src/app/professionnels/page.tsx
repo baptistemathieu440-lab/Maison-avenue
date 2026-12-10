@@ -10,10 +10,10 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Business : supports de communication pour entreprises",
+  title: "Professionnels : supports de communication pour entreprises",
   description:
     "Identité professionnelle, visuels pour réseaux sociaux, menus de restaurant, documents commerciaux et présentations : des supports cohérents pour indépendants et petites entreprises.",
-  path: "/business",
+  path: "/professionnels",
 });
 
 const price = (slug: string) => {
@@ -24,7 +24,7 @@ const price = (slug: string) => {
 const expertises: Expertise[] = [
   {
     id: "business-identity",
-    eyebrow: "Business Identity",
+    eyebrow: "Identité professionnelle",
     title: "Une image cohérente, du premier rendez-vous au devis.",
     text: "Présentation, plaquette, grille tarifaire et signature e-mail conçues ensemble. Vos prospects reconnaissent votre entreprise sur chaque support, et vous présentez vos offres avec assurance.",
     benefits: [
@@ -34,12 +34,12 @@ const expertises: Expertise[] = [
     ],
     mockup: "identity",
     alt: "Concept d'identité professionnelle : plaquette, cartes et palette",
-    price: price("business-identity-pack"),
-    cta: { label: "Voir le Business Identity Pack", href: "/boutique/business-identity-pack" },
+    price: price("pack-identite-pro"),
+    cta: { label: "Voir le Pack Identité Pro", href: "/boutique/pack-identite-pro" },
   },
   {
     id: "social-media",
-    eyebrow: "Social Media Design",
+    eyebrow: "Réseaux sociaux",
     title: "Des publications qui se reconnaissent au premier coup d'œil.",
     text: "Dix visuels pensés comme une série, avec leurs légendes. Vous publiez régulièrement, sans chercher l'inspiration à chaque fois, et votre compte gagne en cohérence.",
     benefits: [
@@ -49,12 +49,12 @@ const expertises: Expertise[] = [
     ],
     mockup: "social",
     alt: "Concept de grille de publications pour un studio fictif",
-    price: price("social-media-pack"),
-    cta: { label: "Voir le Social Media Pack", href: "/boutique/social-media-pack" },
+    price: price("pack-reseaux-sociaux"),
+    cta: { label: "Voir le Pack Réseaux sociaux", href: "/boutique/pack-reseaux-sociaux" },
   },
   {
     id: "restaurant-menu",
-    eyebrow: "Restaurant & Menu Design",
+    eyebrow: "Restaurants et menus",
     title: "Une carte qui donne envie, et qui se lit facilement.",
     text: "Catégories claires, prix alignés, allergènes indiqués : vos clients choisissent plus vite, votre carte reflète l'esprit de votre établissement. Une version smartphone est incluse.",
     benefits: [
@@ -64,8 +64,8 @@ const expertises: Expertise[] = [
     ],
     mockup: "menu",
     alt: "Concept de menu pour un bistrot fictif, version papier et smartphone",
-    price: price("restaurant-menu-pack"),
-    cta: { label: "Voir le Restaurant & Menu Pack", href: "/boutique/restaurant-menu-pack" },
+    price: price("pack-menu-restaurant"),
+    cta: { label: "Voir le Pack Menu Restaurant", href: "/boutique/pack-menu-restaurant" },
   },
   {
     id: "documents-commerciaux",
@@ -94,22 +94,22 @@ const expertises: Expertise[] = [
     mockup: "presentation",
     alt: "Concept de présentation professionnelle au format 16:9",
     cta: { label: "Demander un devis", href: "/contact?type=devis&sujet=presentation" },
-    secondary: { label: "Incluse dans le Business Identity Pack", href: "/boutique/business-identity-pack" },
+    secondary: { label: "Incluse dans le Pack Identité Pro", href: "/boutique/pack-identite-pro" },
   },
 ];
 
 export default function BusinessPage() {
-  const tools = productsIn("digital").filter((p) => p.categories.includes("business"));
+  const tools = productsIn("numeriques").filter((p) => p.categories.includes("pro"));
   return (
     <>
       <PageHero
         tone="night"
-        crumbs={[{ label: "Business", href: "/business" }]}
-        eyebrow="Maison Avenue Business"
+        crumbs={[{ label: "Professionnels", href: "/professionnels" }]}
+        eyebrow="Maison Avenue Pro"
         title="Des supports à la hauteur de votre activité."
         intro="Pour les entrepreneurs, indépendants, commerçants, restaurateurs et petites entreprises : des documents et des visuels qui présentent votre travail avec clarté et professionnalisme."
       >
-        <nav aria-label="Prestations Business" className="mt-10 flex flex-wrap gap-2">
+        <nav aria-label="Prestations pour les professionnels" className="mt-10 flex flex-wrap gap-2">
           {expertises.map((e) => (
             <Link
               key={e.id}
@@ -124,7 +124,7 @@ export default function BusinessPage() {
 
       <Section labelledBy="expertises-title">
         <h2 id="expertises-title" className="sr-only">
-          Prestations Business
+          Prestations pour les professionnels
         </h2>
         <div className="divide-y divide-line">
           {expertises.map((e, i) => (
@@ -148,7 +148,7 @@ export default function BusinessPage() {
           id="business-tools"
           eyebrow="Outils numériques"
           title="Des modèles pour piloter votre activité."
-          intro="Business plan et suivi des ventes : des templates à télécharger, à compléter à votre rythme."
+          intro="Business plan et suivi des ventes : des modèles à télécharger, à compléter à votre rythme."
         />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((p) => (

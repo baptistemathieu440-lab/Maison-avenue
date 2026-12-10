@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { buttonClasses } from "@/components/ui/Button";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/config/site";
 import { products, formatPrice } from "@/content/products";
@@ -12,7 +13,7 @@ import { DemoBadge } from "@/components/ui/Badge";
 import type { MockupKind } from "@/components/mockups/types";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${site.name} · Studio créatif : documents professionnels, CV et templates`,
+  title: `${site.name} · Studio créatif : documents professionnels, CV et modèles`,
   description:
     "Studio créatif pour entrepreneurs et particuliers : création de documents professionnels, supports de communication, CV, menus et produits numériques. Prix clairs, délais annoncés.",
   path: "/",
@@ -32,11 +33,11 @@ const entries: { title: string; text: string; cta: string; href: string; mockup:
   },
   {
     title: "Produits numériques",
-    text: "Planners, budget et templates professionnels, à télécharger et à utiliser à votre rythme.",
+    text: "Agendas, budget et modèles professionnels, à télécharger et à utiliser à votre rythme.",
     cta: "Voir les produits",
     href: "/produits-numeriques",
     mockup: "planner",
-    alt: "Aperçu d'un planner numérique",
+    alt: "Aperçu d'un agenda numérique",
   },
   {
     title: "Portfolio",
@@ -98,11 +99,11 @@ export default function HomePage() {
         />
         <div className="grid gap-6 md:grid-cols-2">
           <Link
-            href="/business"
+            href="/professionnels"
             className="group relative flex min-h-[26rem] flex-col justify-between overflow-hidden bg-night p-8 text-ivory md:p-12"
           >
             <div>
-              <p className="eyebrow !text-beige">Maison Avenue Business</p>
+              <p className="eyebrow !text-beige">Maison Avenue Pro</p>
               <h3 className="mt-5 max-w-sm text-4xl leading-tight md:text-5xl">Pour les entrepreneurs et les commerces.</h3>
               <p className="mt-5 max-w-md text-beige">
                 Supports de présentation, plaquettes, grilles tarifaires, publications et menus : une image
@@ -110,24 +111,24 @@ export default function HomePage() {
               </p>
             </div>
             <span className="mt-10 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em]">
-              Découvrir Business
+              Découvrir l&apos;offre Professionnels
               <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
           <Link
-            href="/personal"
+            href="/particuliers"
             className="group relative flex min-h-[26rem] flex-col justify-between overflow-hidden bg-white p-8 text-night md:p-12"
           >
             <div>
-              <p className="eyebrow">Maison Avenue Personal</p>
+              <p className="eyebrow">Maison Avenue Particuliers</p>
               <h3 className="mt-5 max-w-sm text-4xl leading-tight md:text-5xl">Pour les particuliers et les étudiants.</h3>
               <p className="mt-5 max-w-md text-taupe-deep">
-                CV, lettres, documents de candidature, planners et outils de budget : des documents clairs qui vous
+                CV, lettres, documents de candidature, agendas et outils de budget : des documents clairs qui vous
                 ressemblent.
               </p>
             </div>
             <span className="mt-10 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em]">
-              Découvrir Personal
+              Découvrir l&apos;offre Particuliers
               <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
@@ -166,6 +167,25 @@ export default function HomePage() {
           </Link>
         </p>
       </Section>
+
+      {/* ───────── Guide ───────── */}
+      <section className="bg-beige-soft py-14 md:py-20" aria-labelledby="guide-title">
+        <div className="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Vous hésitez ?</p>
+            <h2 id="guide-title" className="mt-4 text-4xl md:text-5xl">
+              Trouvez votre offre en 3 questions.
+            </h2>
+            <p className="mt-4 text-taupe-deep">
+              Pour qui, pour quoi, sur mesure ou à télécharger : moins d&apos;une minute pour savoir quoi choisir, sans
+              inscription.
+            </p>
+          </div>
+          <Link href="/trouver-mon-offre" className={buttonClasses("primary", "shrink-0")}>
+            Lancer le guide
+          </Link>
+        </div>
+      </section>
 
       <CtaBand />
     </>

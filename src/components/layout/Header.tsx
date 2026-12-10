@@ -7,6 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { navGroups } from "@/config/navigation";
 import { Logo } from "./Logo";
 import { buttonClasses } from "@/components/ui/Button";
+import { SelectionLink } from "@/components/selection/SelectionLink";
 
 export function Header() {
   const pathname = usePathname();
@@ -110,7 +111,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <SelectionLink />
             <Link
               href="/contact"
               className="hidden min-h-11 items-center rounded-full bg-night px-5 py-2.5 text-sm font-semibold tracking-wide text-ivory transition-colors hover:bg-night-soft sm:inline-flex"

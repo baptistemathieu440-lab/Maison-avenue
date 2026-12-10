@@ -47,12 +47,12 @@ export default function CgvPage() {
       <ul>
         <li>
           les <strong>prestations personnalisées</strong> : créations réalisées sur mesure à partir des informations du
-          Client (Business Identity Pack, Social Media Pack, Restaurant &amp; Menu Pack, CV Signature, Career Bundle,
+          Client (Pack Identité Pro, Pack Réseaux sociaux, Pack Menu Restaurant, CV Signature, Pack Carrière,
           prestations sur devis) ;
         </li>
         <li>
           les <strong>produits numériques standardisés</strong> : fichiers modèles identiques pour tous les acheteurs
-          (planners, templates, tableurs).
+          (agendas, modèles, tableurs).
         </li>
       </ul>
       <p>

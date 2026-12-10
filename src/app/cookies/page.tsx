@@ -32,6 +32,12 @@ export default function CookiesPage() {
             ne pas vous le redemander à chaque page. Il est conservé jusqu&apos;à ce que vous le modifiez ou effaciez les
             données de votre navigateur. <em>Durée de conservation à confirmer (la CNIL recommande 6 mois).</em>
           </p>
+          <p>
+            Si vous utilisez la fonction « Ma sélection » (cœur sur les offres), la liste des offres mises de côté est
+            enregistrée dans le stockage local de votre navigateur (clé « ma-selection »). Elle sert uniquement à
+            afficher votre sélection, n&apos;est jamais transmise au studio sans action de votre part et peut être
+            effacée à tout moment depuis la page Ma sélection (« Vider la sélection »).
+          </p>
           <h2>Modifier votre choix</h2>
           <p>
             Vous pouvez accepter ou refuser à tout moment, aussi simplement que lors de votre premier choix :{" "}

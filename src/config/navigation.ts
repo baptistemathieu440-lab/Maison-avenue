@@ -11,9 +11,9 @@ export const navGroups: NavGroup[] = [
     label: "Offres",
     links: [
       { label: "Boutique", href: "/boutique", description: "Toutes les offres, avec leurs prix" },
-      { label: "Business", href: "/business", description: "Supports pour entreprises et commerces" },
-      { label: "Personal", href: "/personal", description: "CV, candidatures, organisation" },
-      { label: "Produits numériques", href: "/produits-numeriques", description: "Planners et templates à télécharger" },
+      { label: "Professionnels", href: "/professionnels", description: "Supports pour entreprises et commerces" },
+      { label: "Particuliers", href: "/particuliers", description: "CV, candidatures, organisation" },
+      { label: "Produits numériques", href: "/produits-numeriques", description: "Agendas, budget et modèles à télécharger" },
     ],
   },
   {
@@ -27,6 +27,8 @@ export const navGroups: NavGroup[] = [
   {
     label: "Aide",
     links: [
+      { label: "Trouver mon offre", href: "/trouver-mon-offre", description: "3 questions pour savoir quoi choisir" },
+      { label: "Ma sélection", href: "/ma-selection", description: "Les offres que vous avez mises de côté" },
       { label: "FAQ", href: "/faq", description: "Délais, formats, paiement, remboursement" },
       { label: "Contact", href: "/contact", description: "Commande, devis ou question" },
     ],
@@ -37,14 +39,15 @@ export const footerNav = {
   studio: [
     { label: "À propos", href: "/a-propos" },
     { label: "Comment ça marche", href: "/comment-ca-marche" },
+    { label: "Trouver mon offre", href: "/trouver-mon-offre" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ],
   offres: [
     { label: "Boutique", href: "/boutique" },
-    { label: "Maison Avenue Business", href: "/business" },
-    { label: "Maison Avenue Personal", href: "/personal" },
+    { label: "Maison Avenue Pro", href: "/professionnels" },
+    { label: "Maison Avenue Particuliers", href: "/particuliers" },
     { label: "Produits numériques", href: "/produits-numeriques" },
   ],
   legal: [
