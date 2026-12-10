@@ -42,3 +42,6 @@ next-env.d.ts
 
 # modèle de configuration (sans secret)
 !.env.example
+
+# netlify (état local de déploiement)
+.netlify
