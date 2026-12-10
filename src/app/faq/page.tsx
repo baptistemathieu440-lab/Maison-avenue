@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { faq } from "@/content/faq";
 import { PageHero } from "@/components/sections/PageHero";
@@ -7,12 +8,12 @@ import { FaqList } from "@/components/sections/FaqList";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQ : commandes, délais, formats et remboursements",
   description:
     "Réponses aux questions fréquentes : commander une prestation, délais, corrections, formats livrés, achat de produits numériques, droits d'utilisation et remboursements.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

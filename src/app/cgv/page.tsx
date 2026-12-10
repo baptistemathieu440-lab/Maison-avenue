@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { legal } from "@/content/legal";
 import { commerce } from "@/config/commerce";
@@ -6,12 +7,12 @@ import { site } from "@/config/site";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 import { LegalField } from "@/components/legal/LegalField";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Conditions générales de vente",
   description:
     "Conditions générales de vente de Maison Avenue : prestations personnalisées, produits numériques, livraison, droit de rétractation et garanties.",
-  alternates: { canonical: "/cgv" },
-};
+  path: "/cgv",
+});
 
 export default function CgvPage() {
   return (

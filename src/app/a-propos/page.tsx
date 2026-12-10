@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -6,12 +7,12 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Mockup } from "@/components/mockups/Mockup";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "À propos : un studio créatif accessible et exigeant",
   description:
     "Maison Avenue est un studio créatif qui conçoit des documents professionnels, des supports de communication et des produits numériques, avec une attention particulière aux détails.",
-  alternates: { canonical: "/a-propos" },
-};
+  path: "/a-propos",
+});
 
 const principles = [
   {
@@ -79,7 +80,7 @@ export default function AboutPage() {
         <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
           {principles.map((p, i) => (
             <li key={p.title} className="border-t border-night/80 pt-6">
-              <span className="font-serif text-xl text-taupe" aria-hidden="true">
+              <span className="font-serif text-xl text-taupe-deep" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-2 text-3xl">{p.title}</h3>

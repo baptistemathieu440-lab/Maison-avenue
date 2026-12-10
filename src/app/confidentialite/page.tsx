@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { legal, processors } from "@/content/legal";
 import { analyticsEnabled } from "@/config/analytics";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 import { LegalField } from "@/components/legal/LegalField";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Politique de confidentialité",
-  description: "Comment Maison Avenue collecte, utilise et protège vos données personnelles, et comment exercer vos droits.",
-  alternates: { canonical: "/confidentialite" },
-};
+  description:
+    "Comment Maison Avenue collecte, utilise et protège vos données personnelles, et comment exercer vos droits.",
+  path: "/confidentialite",
+});
 
 export default function ConfidentialitePage() {
   return (

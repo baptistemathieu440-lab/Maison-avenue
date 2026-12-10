@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { analyticsEnabled } from "@/config/analytics";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 import { ManageConsentButton } from "@/components/consent/ManageConsentButton";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Politique relative aux cookies",
-  description: "Cookies et traceurs utilisés sur le site Maison Avenue, et comment gérer votre consentement.",
-  alternates: { canonical: "/cookies" },
-};
+  description:
+    "Cookies et traceurs utilisés sur le site Maison Avenue, et comment gérer votre consentement.",
+  path: "/cookies",
+});
 
 export default function CookiesPage() {
   return (

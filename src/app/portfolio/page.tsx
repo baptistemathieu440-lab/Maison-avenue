@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { portfolio, portfolioCategories } from "@/content/portfolio";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -6,12 +7,12 @@ import { PortfolioCard } from "@/components/sections/PortfolioCard";
 import { PortfolioFilter } from "@/components/sections/PortfolioFilter";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Portfolio : plaquettes, identités, CV, menus et présentations",
   description:
     "Exemples de créations du studio : plaquettes commerciales, identités graphiques, CV, menus, publications Instagram et présentations. Concepts de démonstration.",
-  alternates: { canonical: "/portfolio" },
-};
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   const hasDemo = portfolio.some((p) => p.demo);

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 import { LegalField } from "@/components/legal/LegalField";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Licences d'utilisation et propriété intellectuelle",
   description:
     "Ce que vous pouvez faire des créations sur mesure et des produits numériques Maison Avenue : droits cédés, usages autorisés et interdits.",
-  alternates: { canonical: "/licences" },
-};
+  path: "/licences",
+});
 
 export default function LicencesPage() {
   return (

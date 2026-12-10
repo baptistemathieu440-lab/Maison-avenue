@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { site } from "@/config/site";
@@ -8,12 +9,12 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm, type ProductOption } from "@/components/forms/ContactForm";
 import { ContactFormWithParams } from "@/components/forms/ContactFormWithParams";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact : commande, devis ou question",
   description:
     "Commandez une prestation, demandez un devis ou posez une question au studio Maison Avenue. Réponse par e-mail, sans engagement.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const options: ProductOption[] = products.map((p) => ({
   slug: p.slug,
@@ -40,7 +41,7 @@ export default function ContactPage() {
       />
       <section className="bg-beige-soft pb-20 md:pb-28" aria-label="Formulaire de contact">
         <div className="container-page grid gap-12 lg:grid-cols-12">
-          <aside className="lg:col-span-4">
+          <aside className="order-2 lg:order-1 lg:col-span-4">
             <h2 className="text-3xl">Comment ça se passe</h2>
             <ol className="mt-6 space-y-5">
               {steps.map((s, i) => (
@@ -73,7 +74,7 @@ export default function ContactPage() {
               </p>
             </div>
           </aside>
-          <div className="relative lg:col-span-8">
+          <div className="relative order-1 lg:order-2 lg:col-span-8">
             <Suspense fallback={<ContactForm defaults={{}} products={options} />}>
               <ContactFormWithParams products={options} />
             </Suspense>

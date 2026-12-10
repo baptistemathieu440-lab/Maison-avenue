@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { products } from "@/content/products";
 import { PageHero } from "@/components/sections/PageHero";
@@ -7,12 +8,12 @@ import { CatalogFilter, type CatalogItem } from "@/components/shop/CatalogFilter
 import { CtaBand } from "@/components/sections/CtaBand";
 import { legal } from "@/content/legal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Boutique : prestations et produits numériques",
   description:
     "Toutes les offres du studio : identité professionnelle, visuels pour réseaux sociaux, menus, CV, Career Bundle, planners et templates. Prix affichés.",
-  alternates: { canonical: "/boutique" },
-};
+  path: "/boutique",
+});
 
 export default function BoutiquePage() {
   const items: CatalogItem[] = products.map((p) => ({

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { legal } from "@/content/legal";
 import { site } from "@/config/site";
 import { LegalLayout } from "@/components/legal/LegalLayout";
 import { LegalField } from "@/components/legal/LegalField";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Mentions légales",
-  description: "Mentions légales du site Maison Avenue : éditeur, publication, hébergement et propriété intellectuelle.",
-  alternates: { canonical: "/mentions-legales" },
-};
+  description:
+    "Mentions légales du site Maison Avenue : éditeur, publication, hébergement et propriété intellectuelle.",
+  path: "/mentions-legales",
+});
 
 export default function MentionsLegalesPage() {
   return (

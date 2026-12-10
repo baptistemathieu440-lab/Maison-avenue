@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/config/site";
@@ -15,12 +16,13 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Mockup } from "@/components/mockups/Mockup";
 import { DemoBadge } from "@/components/ui/Badge";
 
-export const metadata: Metadata = {
-  title: { absolute: `${site.name} · Studio créatif : documents professionnels, CV et templates` },
+export const metadata: Metadata = pageMetadata({
+  title: `${site.name} · Studio créatif : documents professionnels, CV et templates`,
   description:
     "Studio créatif pour entrepreneurs et particuliers : création de documents professionnels, supports de communication, CV, menus et produits numériques. Prix clairs, délais annoncés.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 const services = products.filter((p) => p.kind === "service");
 const digital = productsIn("digital");

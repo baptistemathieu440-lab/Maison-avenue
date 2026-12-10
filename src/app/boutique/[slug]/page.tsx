@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Clock, FileText, RefreshCw, Minus } from "lucide-react";
@@ -30,16 +31,11 @@ export async function generateMetadata({ params }: PageProps<"/boutique/[slug]">
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return {
+  return pageMetadata({
     title: product.seo.title,
     description: product.seo.description,
-    alternates: { canonical: `/boutique/${product.slug}` },
-    openGraph: {
-      title: `${product.name} · ${site.name}`,
-      description: product.seo.description,
-      url: `/boutique/${product.slug}`,
-    },
-  };
+    path: `/boutique/${product.slug}`,
+  });
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -48,6 +44,18 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
       <h2 className="mb-4 text-2xl md:col-span-4 md:mb-0">{title}</h2>
       <div className="leading-relaxed text-night md:col-span-8">{children}</div>
     </section>
+  );
+}
+
+function Fact({ icon: Icon, label, children }: { icon: typeof Clock; label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="flex items-center gap-2 text-taupe-deep">
+        <Icon size={16} aria-hidden="true" className="text-slate" />
+        {label}
+      </dt>
+      <dd className="mt-1 pl-6 font-semibold">{children}</dd>
+    </div>
   );
 }
 
@@ -182,55 +190,27 @@ export default async function ProductPage({ params }: PageProps<"/boutique/[slug
               <dl className="mt-8 grid grid-cols-1 gap-4 border-y border-line py-6 text-sm sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                 {isService ? (
                   <>
-                    <div className="flex gap-3">
-                      <Clock size={18} aria-hidden="true" className="mt-0.5 text-slate" />
-                      <div>
-                        <dt className="text-taupe-deep">Délai indicatif</dt>
-                        <dd className="font-semibold">{product.leadTime}</dd>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <RefreshCw size={18} aria-hidden="true" className="mt-0.5 text-slate" />
-                      <div>
-                        <dt className="text-taupe-deep">Corrections incluses</dt>
-                        <dd className="font-semibold">
-                          {product.revisions} {product.revisions > 1 ? "séries" : "série"}
-                        </dd>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <FileText size={18} aria-hidden="true" className="mt-0.5 text-slate" />
-                      <div>
-                        <dt className="text-taupe-deep">Livraison</dt>
-                        <dd className="font-semibold">Fichiers numériques</dd>
-                      </div>
-                    </div>
+                    <Fact icon={Clock} label="Délai indicatif">
+{product.leadTime}
+</Fact>
+                    <Fact icon={RefreshCw} label="Corrections incluses">
+{product.revisions} {product.revisions > 1 ? "séries" : "série"}
+</Fact>
+                    <Fact icon={FileText} label="Livraison">
+Fichiers numériques
+</Fact>
                   </>
                 ) : (
                   <>
-                    <div className="flex gap-3">
-                      <FileText size={18} aria-hidden="true" className="mt-0.5 text-slate" />
-                      <div>
-                        <dt className="text-taupe-deep">Format</dt>
-                        <dd className="font-semibold">{product.formats[0]}</dd>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <Clock size={18} aria-hidden="true" className="mt-0.5 text-slate" />
-                      <div>
-                        <dt className="text-taupe-deep">Livraison</dt>
-                        <dd className="font-semibold">
-                          {state.type === "buy" ? `Par ${platformLabels[state.platform]}` : "Dès la mise en vente"}
-                        </dd>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <RefreshCw size={18} aria-hidden="true" className="mt-0.5 text-slate" />
-                      <div>
-                        <dt className="text-taupe-deep">Personnalisation</dt>
-                        <dd className="font-semibold">Modèle standard</dd>
-                      </div>
-                    </div>
+                    <Fact icon={FileText} label="Format">
+{product.formats[0]}
+</Fact>
+                    <Fact icon={Clock} label="Livraison">
+{state.type === "buy" ? `Par ${platformLabels[state.platform]}` : "Dès la mise en vente"}
+</Fact>
+                    <Fact icon={RefreshCw} label="Personnalisation">
+Modèle standard
+</Fact>
                   </>
                 )}
               </dl>

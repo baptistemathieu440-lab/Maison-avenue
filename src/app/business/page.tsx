@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { formatPrice, getProduct, productsIn } from "@/content/products";
 import { PageHero } from "@/components/sections/PageHero";
@@ -8,12 +9,12 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Business : supports de communication pour entreprises",
   description:
     "Identité professionnelle, visuels pour réseaux sociaux, menus de restaurant, documents commerciaux et présentations : des supports cohérents pour indépendants et petites entreprises.",
-  alternates: { canonical: "/business" },
-};
+  path: "/business",
+});
 
 const price = (slug: string) => {
   const p = getProduct(slug);

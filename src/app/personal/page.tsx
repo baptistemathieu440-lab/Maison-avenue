@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
 import { formatPrice, getProduct, productsIn, type ServiceProduct } from "@/content/products";
@@ -10,12 +11,12 @@ import { Visual } from "@/components/ui/Visual";
 import { DemoBadge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Personal : création de CV, lettres et planners",
   description:
     "Création de CV professionnel, Career Bundle avec lettre de motivation et suivi de candidatures, planners et outils de budget pour les particuliers et étudiants.",
-  alternates: { canonical: "/personal" },
-};
+  path: "/personal",
+});
 
 const profiles = [
   {
@@ -109,7 +110,7 @@ export default function PersonalPage() {
               <DemoBadge />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[30rem] border-collapse text-left">
                 <caption className="sr-only">Comparaison entre CV Signature et Career Bundle</caption>

@@ -22,7 +22,7 @@ export function ProcessSteps({ steps = defaultSteps, dark = false }: { steps?: {
     <ol className="grid gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s, i) => (
         <li key={s.title} className={`p-7 md:p-8 ${dark ? "bg-night-soft" : "bg-white"}`}>
-          <span className={`font-serif text-5xl ${dark ? "text-beige/60" : "text-taupe/70"}`} aria-hidden="true">
+          <span className={`font-serif text-5xl ${dark ? "text-beige/60" : "text-taupe"}`} aria-hidden="true">
             {String(i + 1).padStart(2, "0")}
           </span>
           <h3 className={`mt-6 text-2xl ${dark ? "text-ivory" : "text-night"}`}>

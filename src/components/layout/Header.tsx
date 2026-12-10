@@ -32,6 +32,7 @@ export function Header() {
   const close = () => setOpen(false);
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-6 md:h-20">
         <Logo onClick={close} />
@@ -57,7 +58,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className={buttonClasses("primary", "hidden !px-5 !py-2.5 sm:inline-flex")}>
+          <Link
+            href="/contact"
+            className="hidden min-h-11 items-center rounded-full bg-night px-5 py-2.5 text-sm font-semibold tracking-wide text-ivory transition-colors hover:bg-night-soft sm:inline-flex"
+          >
             Demander un devis
           </Link>
           <button
@@ -72,8 +76,10 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Menu mobile plein écran */}
+      {/* Menu mobile plein écran (hors du <header> : son flou d'arrière-plan
+          créerait un contexte qui empêche le positionnement plein écran). */}
       <div
         id="mobile-menu"
         hidden={!open}
@@ -104,6 +110,6 @@ export function Header() {
           </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

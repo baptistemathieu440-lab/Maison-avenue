@@ -7,7 +7,7 @@ import "server-only";
  * Pour une protection renforcée, voir README → « Anti-spam ».
  */
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_REQUESTS = 5;
+const MAX_REQUESTS = 8;
 const hits = new Map<string, number[]>();
 
 export function rateLimit(key: string): boolean {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { productsIn, purchaseState, formatPrice, type DigitalProduct } from "@/content/products";
 import { PageHero } from "@/components/sections/PageHero";
@@ -9,12 +10,12 @@ import { buttonClasses } from "@/components/ui/Button";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CtaBand } from "@/components/sections/CtaBand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Produits numériques : planners et templates professionnels",
   description:
     "Budget Planner, Personal Planner, Business Plan Template, Sales Tracker et Business Starter Bundle : des modèles numériques à télécharger, formats PDF et tableur.",
-  alternates: { canonical: "/produits-numeriques" },
-};
+  path: "/produits-numeriques",
+});
 
 const buySteps = [
   { title: "Choisissez", text: "Consultez la fiche : contenu, formats, compatibilité et conditions d'utilisation." },
