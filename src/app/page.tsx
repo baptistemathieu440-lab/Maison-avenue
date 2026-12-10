@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { site } from "@/config/site";
-import { products, productsIn, formatPrice } from "@/content/products";
-import { portfolio } from "@/content/portfolio";
-import { faq } from "@/content/faq";
+import { products, formatPrice } from "@/content/products";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
-import { ProductCard } from "@/components/shop/ProductCard";
-import { PortfolioCard } from "@/components/sections/PortfolioCard";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { FaqList } from "@/components/sections/FaqList";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Mockup } from "@/components/mockups/Mockup";
 import { DemoBadge } from "@/components/ui/Badge";
+import type { MockupKind } from "@/components/mockups/types";
 
 export const metadata: Metadata = pageMetadata({
   title: `${site.name} · Studio créatif : documents professionnels, CV et templates`,
@@ -24,25 +19,32 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
 });
 
-const services = products.filter((p) => p.kind === "service");
-const digital = productsIn("digital");
+const minServicePrice = Math.min(...products.filter((p) => p.kind === "service").map((p) => p.price));
 
-const commitments = [
+const entries: { title: string; text: string; cta: string; href: string; mockup: MockupKind; alt: string }[] = [
   {
-    title: "Des prix affichés",
-    text: "Chaque prestation a un prix et un contenu précis. Pas de mauvaise surprise : tout supplément fait l'objet d'un devis préalable.",
+    title: "Prestations sur mesure",
+    text: `Identité, réseaux sociaux, menus, CV : des créations réalisées à partir de vos informations, à partir de ${formatPrice(minServicePrice)}.`,
+    cta: "Voir les prestations",
+    href: "/boutique?type=service",
+    mockup: "identity",
+    alt: "Aperçu de supports professionnels créés sur mesure",
   },
   {
-    title: "Une série de corrections incluse",
-    text: "Vos retours sont pris en compte sur la première version, sans frais supplémentaires.",
+    title: "Produits numériques",
+    text: "Planners, budget et templates professionnels, à télécharger et à utiliser à votre rythme.",
+    cta: "Voir les produits",
+    href: "/produits-numeriques",
+    mockup: "planner",
+    alt: "Aperçu d'un planner numérique",
   },
   {
-    title: "Des délais annoncés",
-    text: "Un délai indicatif figure sur chaque fiche, de 3 à 10 jours ouvrés selon la prestation.",
-  },
-  {
-    title: "Des fichiers prêts à l'emploi",
-    text: "Formats écran et impression, nommés clairement, prêts à être partagés ou envoyés à l'imprimeur.",
+    title: "Portfolio",
+    text: "Un aperçu du style et du niveau de finition du studio, projet par projet.",
+    cta: "Voir le portfolio",
+    href: "/portfolio",
+    mockup: "brochure",
+    alt: "Aperçu d'une plaquette commerciale",
   },
 ];
 
@@ -63,7 +65,7 @@ export default function HomePage() {
             </p>
             <div className="animate-rise-delay mt-9 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/boutique">Découvrir les créations</ButtonLink>
-              <ButtonLink href="#services" variant="secondary">
+              <ButtonLink href="/boutique?type=service" variant="secondary">
                 Nos services
               </ButtonLink>
             </div>
@@ -132,154 +134,37 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ───────── Prestations ───────── */}
-      <Section id="services" labelledBy="services-title">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeader
-            id="services-title"
-            eyebrow="Prestations sur mesure"
-            title="Nos services"
-            intro="Des prestations au contenu défini, au prix affiché, réalisées à partir de vos informations."
-          />
-          <ButtonLink href="/boutique?type=service" variant="ghost" className="mb-10 md:mb-14">
-            Toutes les prestations
-          </ButtonLink>
-        </div>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.slice(0, 3).map((p) => (
-            <li key={p.slug}>
-              <ProductCard product={p} />
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-          {services.slice(3).map((p) => (
-            <li key={p.slug}>
+      {/* ───────── Par où commencer ───────── */}
+      <Section labelledBy="start-title">
+        <SectionHeader id="start-title" eyebrow="Par où commencer" title="Trouvez ce qu'il vous faut." />
+        <ul className="grid gap-6 md:grid-cols-3">
+          {entries.map((e) => (
+            <li key={e.href}>
               <Link
-                href={`/boutique/${p.slug}`}
-                className="group flex items-center justify-between gap-6 border border-line bg-white p-6 transition-colors hover:border-night/40"
+                href={e.href}
+                className="group flex h-full flex-col bg-white transition-shadow duration-500 hover:shadow-[0_24px_50px_-30px_rgba(29,45,64,0.35)]"
               >
-                <div>
-                  <p className="eyebrow">Personal</p>
-                  <h3 className="mt-2 text-2xl">{p.name}</h3>
-                  <p className="mt-1 text-sm text-taupe-deep">{p.tagline}</p>
+                <div className="relative overflow-hidden">
+                  <Mockup kind={e.mockup} alt={e.alt} className="aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                 </div>
-                <span className="shrink-0 font-serif text-2xl">{formatPrice(p.price)}</span>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="text-3xl">{e.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-taupe-deep">{e.text}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-night">
+                    {e.cta}
+                    <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
               </Link>
             </li>
           ))}
         </ul>
-      </Section>
-
-      {/* ───────── Produits numériques ───────── */}
-      <Section tone="night" labelledBy="digital-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeader
-              id="digital-title"
-              dark
-              eyebrow="Digital Products"
-              title="Des modèles prêts à l'emploi."
-              intro="Planners, outils de budget et templates professionnels, à télécharger et à utiliser à votre rythme."
-            />
-            <ButtonLink href="/produits-numeriques" variant="light">
-              Voir les produits numériques
-            </ButtonLink>
-          </div>
-          <ul className="divide-y divide-ivory/10 border-y border-ivory/10 lg:col-span-8">
-            {digital.map((p) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/boutique/${p.slug}`}
-                  className="group flex items-center justify-between gap-6 py-5 transition-colors hover:text-white"
-                >
-                  <div>
-                    <h3 className="text-2xl text-ivory md:text-3xl">{p.name}</h3>
-                    <p className="mt-1 text-sm text-beige">{p.tagline}</p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="font-serif text-2xl text-ivory">{formatPrice(p.price)}</span>
-                    {p.kind === "digital" && !p.ready && (
-                      <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-beige/80">
-                        En préparation
-                      </span>
-                    )}
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* ───────── Portfolio ───────── */}
-      <Section labelledBy="portfolio-title">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeader
-            id="portfolio-title"
-            eyebrow="Portfolio"
-            title="Un aperçu du style du studio."
-            intro="Ces réalisations sont des concepts de démonstration : ils illustrent la démarche et le niveau de finition, sans représenter de clients réels."
-          />
-          <ButtonLink href="/portfolio" variant="ghost" className="mb-10 md:mb-14">
-            Voir le portfolio
-          </ButtonLink>
-        </div>
-        <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {portfolio.slice(0, 3).map((item) => (
-            <li key={item.slug}>
-              <PortfolioCard item={item} />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* ───────── Méthode ───────── */}
-      <Section tone="beige" labelledBy="methode-title">
-        <SectionHeader
-          id="methode-title"
-          eyebrow="La méthode"
-          title="Simple, du premier message au fichier final."
-        />
-        <ProcessSteps />
-      </Section>
-
-      {/* ───────── Engagements ───────── */}
-      <Section labelledBy="engagements-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeader
-              id="engagements-title"
-              eyebrow="Nos engagements"
-              title="Ce que vous pouvez attendre du studio."
-              intro="Pas de promesse floue : des engagements concrets, repris dans nos conditions de vente."
-            />
-          </div>
-          <ul className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
-            {commitments.map((c) => (
-              <li key={c.title} className="border-t border-night/80 pt-5">
-                <Check size={18} aria-hidden="true" className="text-slate" />
-                <h3 className="mt-3 text-2xl">{c.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-taupe-deep">{c.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* ───────── FAQ courte ───────── */}
-      <Section tone="white" labelledBy="faq-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeader id="faq-title" eyebrow="Questions fréquentes" title="Avant de commander." />
-            <ButtonLink href="/faq" variant="ghost">
-              Toutes les questions
-            </ButtonLink>
-          </div>
-          <div className="lg:col-span-8">
-            <FaqList items={[faq[0], faq[2], faq[3], faq[5]]} />
-          </div>
-        </div>
+        <p className="mt-8 text-sm text-taupe-deep">
+          Les aperçus sont des concepts de démonstration.{" "}
+          <Link href="/comment-ca-marche" className="text-night underline underline-offset-4">
+            Comment se passe une commande ?
+          </Link>
+        </p>
       </Section>
 
       <CtaBand />

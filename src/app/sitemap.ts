@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/personal", priority: 0.8, freq: "monthly" },
     { path: "/produits-numeriques", priority: 0.8, freq: "weekly" },
     { path: "/portfolio", priority: 0.7, freq: "monthly" },
+    { path: "/comment-ca-marche", priority: 0.5, freq: "yearly" },
     { path: "/a-propos", priority: 0.5, freq: "yearly" },
     { path: "/faq", priority: 0.6, freq: "monthly" },
     { path: "/contact", priority: 0.6, freq: "yearly" },
